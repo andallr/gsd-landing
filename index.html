@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GSD Learning Systems — Compliance Operations for Allied Health Programs</title>
+  <meta name="description" content="AI-powered compliance and operations tools purpose-built for allied health vocational programs. Built by someone who's actually run one." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0F2044;
+      --navy-90: #162d5c;
+      --navy-80: #1a3470;
+      --blue:    #2563EB;
+      --blue-dk: #1d4ed8;
+      --blue-lt: #EFF6FF;
+      --white:   #FAFAF8;
+      --off-white: #F4F4F2;
+      --charcoal: #1C1C1E;
+      --gray-60: #6B7280;
+      --gray-40: #9CA3AF;
+      --gray-20: #E5E7EB;
+      --gray-10: #F9FAFB;
+      --success: #059669;
+      --radius-sm: 6px;
+      --radius:    10px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+      --shadow:    0 4px 16px rgba(0,0,0,.09), 0 1px 4px rgba(0,0,0,.05);
+      --shadow-lg: 0 20px 48px rgba(0,0,0,.12), 0 4px 16px rgba(0,0,0,.06);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--charcoal);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ─────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(15, 32, 68, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; height: 64px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--white);
+    }
+    .nav-logo-mark {
+      width: 34px; height: 34px; background: var(--blue);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px; letter-spacing: -.5px; color: #fff;
+    }
+    .nav-logo-name {
+      font-weight: 600; font-size: 15px; letter-spacing: -.2px;
+      line-height: 1.2;
+    }
+    .nav-logo-sub {
+      font-size: 10px; font-weight: 400; opacity: .55; letter-spacing: .2px;
+      display: block;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,.7); text-decoration: none;
+      font-size: 14px; font-weight: 500; transition: color .2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: var(--radius-sm); font-family: inherit;
+      font-weight: 600; cursor: pointer; text-decoration: none;
+      transition: all .18s ease; border: none;
+    }
+    .btn-primary {
+      background: var(--blue); color: #fff;
+      padding: 10px 20px; font-size: 14px;
+      box-shadow: 0 1px 3px rgba(37,99,235,.3);
+    }
+    .btn-primary:hover { background: var(--blue-dk); box-shadow: 0 4px 12px rgba(37,99,235,.4); }
+    .btn-lg {
+      padding: 14px 28px; font-size: 15px; border-radius: var(--radius);
+    }
+    .btn-xl {
+      padding: 16px 36px; font-size: 16px; border-radius: var(--radius);
+    }
+    .btn-outline-white {
+      background: transparent; color: #fff;
+      border: 1.5px solid rgba(255,255,255,.35);
+      padding: 10px 20px; font-size: 14px;
+    }
+    .btn-outline-white:hover {
+      background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.6);
+    }
+
+    /* ─── HERO ────────────────────────────── */
+    .hero {
+      background: linear-gradient(145deg, #0B1D3E 0%, #0F2044 40%, #152B5A 70%, #1a3370 100%);
+      padding: 140px 24px 100px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -40%; right: -20%;
+      width: 700px; height: 700px;
+      background: radial-gradient(ellipse, rgba(37,99,235,.18) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -30%; left: -15%;
+      width: 500px; height: 500px;
+      background: radial-gradient(ellipse, rgba(37,99,235,.1) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 820px; margin: 0 auto; text-align: center;
+      position: relative; z-index: 2;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(37,99,235,.2); border: 1px solid rgba(37,99,235,.4);
+      color: #93C5FD; border-radius: 100px;
+      padding: 5px 14px; font-size: 12px; font-weight: 600; letter-spacing: .3px;
+      margin-bottom: 28px; text-transform: uppercase;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px; background: #60A5FA; border-radius: 50%;
+      box-shadow: 0 0 6px #60A5FA;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(38px, 6vw, 62px);
+      font-weight: 800; line-height: 1.1;
+      color: #fff; letter-spacing: -.5px;
+      margin-bottom: 24px;
+    }
+    .hero h1 span {
+      color: #60A5FA;
+    }
+    .hero-sub {
+      font-size: clamp(16px, 2.5vw, 20px); color: rgba(255,255,255,.7);
+      line-height: 1.6; max-width: 640px; margin: 0 auto 48px;
+      font-weight: 400;
+    }
+    .hero-form {
+      display: flex; gap: 10px; max-width: 480px; margin: 0 auto 20px;
+      flex-wrap: wrap; justify-content: center;
+    }
+    .hero-form input[type="email"] {
+      flex: 1; min-width: 220px;
+      padding: 14px 18px; border-radius: var(--radius);
+      border: 1.5px solid rgba(255,255,255,.2);
+      background: rgba(255,255,255,.08); color: #fff;
+      font-family: inherit; font-size: 15px;
+      transition: border-color .2s, background .2s;
+      outline: none;
+    }
+    .hero-form input[type="email"]::placeholder { color: rgba(255,255,255,.4); }
+    .hero-form input[type="email"]:focus {
+      border-color: var(--blue); background: rgba(255,255,255,.12);
+    }
+    .hero-success {
+      display: none; padding: 16px 24px;
+      background: rgba(5,150,105,.15); border: 1px solid rgba(5,150,105,.4);
+      border-radius: var(--radius); color: #6EE7B7;
+      font-size: 15px; font-weight: 500; max-width: 480px; margin: 0 auto;
+    }
+    .hero-proof {
+      color: rgba(255,255,255,.4); font-size: 13px; margin-top: 4px;
+    }
+    .hero-proof strong { color: rgba(255,255,255,.6); font-weight: 500; }
+    .hero-scroll {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin-top: 64px; color: rgba(255,255,255,.3); font-size: 12px;
+      letter-spacing: .4px; text-transform: uppercase;
+    }
+    .hero-scroll svg { opacity: .4; }
+
+    /* ─── SECTION SCAFFOLDING ──────────────── */
+    section { padding: 96px 24px; }
+    .section-label {
+      font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 12px; display: block;
+    }
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(30px, 4vw, 44px); font-weight: 800;
+      color: var(--navy); line-height: 1.15; letter-spacing: -.3px;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 18px; color: var(--gray-60); line-height: 1.6;
+      max-width: 580px;
+    }
+    .section-header { margin-bottom: 60px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .container-narrow { max-width: 840px; margin: 0 auto; }
+    .text-center { text-align: center; }
+    .text-center .section-sub { margin: 0 auto; }
+
+    /* ─── PAIN SECTION ─────────────────────── */
+    .pain { background: var(--off-white); }
+    .pain-grid {
+      display: grid; gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+    .pain-card {
+      background: #fff; border-radius: var(--radius);
+      padding: 32px; box-shadow: var(--shadow-sm);
+      border-left: 4px solid var(--blue);
+      position: relative;
+    }
+    .pain-card-quote {
+      font-size: 32px; color: var(--blue); opacity: .25;
+      font-family: Georgia, serif; line-height: 1;
+      margin-bottom: 12px; display: block;
+    }
+    .pain-card p {
+      font-size: 15px; color: var(--charcoal); line-height: 1.7;
+      font-style: italic;
+    }
+    .pain-card .pain-role {
+      margin-top: 16px; font-size: 12px; font-weight: 600;
+      color: var(--gray-40); text-transform: uppercase; letter-spacing: .5px;
+      font-style: normal;
+    }
+
+    /* ─── PRODUCT SUITE ─────────────────────── */
+    .products { background: var(--white); }
+    .products-grid {
+      display: grid; gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    }
+    .product-card {
+      background: var(--white); border: 1.5px solid var(--gray-20);
+      border-radius: var(--radius-lg); padding: 32px;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .product-card:hover {
+      border-color: var(--blue); box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+    .product-icon {
+      width: 48px; height: 48px; border-radius: 10px;
+      background: var(--blue-lt); display: flex; align-items: center;
+      justify-content: center; margin-bottom: 20px; font-size: 22px;
+    }
+    .product-name {
+      font-size: 17px; font-weight: 700; color: var(--navy);
+      margin-bottom: 8px; letter-spacing: -.2px;
+    }
+    .product-desc {
+      font-size: 14px; color: var(--gray-60); line-height: 1.65;
+    }
+    .product-tag {
+      display: inline-block; margin-top: 16px;
+      background: var(--blue-lt); color: var(--blue);
+      font-size: 11px; font-weight: 600; letter-spacing: .3px;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 4px;
+    }
+
+    /* ─── HOW IT WORKS ─────────────────────── */
+    .how { background: var(--off-white); }
+    .steps {
+      display: grid; gap: 0;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute; top: 28px; left: 15%; right: 15%;
+      height: 1px; background: var(--gray-20);
+      display: none;
+    }
+    @media(min-width: 768px) { .steps::before { display: block; } }
+    .step {
+      text-align: center; padding: 0 32px 0;
+      position: relative;
+    }
+    .step-num {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--blue); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 800; margin: 0 auto 24px;
+      box-shadow: 0 4px 14px rgba(37,99,235,.35);
+      position: relative; z-index: 2;
+    }
+    .step h3 {
+      font-size: 17px; font-weight: 700; color: var(--navy);
+      margin-bottom: 10px; letter-spacing: -.2px;
+    }
+    .step p {
+      font-size: 14px; color: var(--gray-60); line-height: 1.65;
+    }
+
+    /* ─── TESTIMONIAL ───────────────────────── */
+    .testimonial {
+      background: var(--navy);
+    }
+    .testimonial-inner {
+      max-width: 820px; margin: 0 auto; text-align: center;
+    }
+    .quote-mark {
+      font-family: Georgia, serif; font-size: 96px; color: rgba(255,255,255,.1);
+      line-height: .7; margin-bottom: 24px; display: block;
+    }
+    .quote-text {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(20px, 3vw, 28px); color: rgba(255,255,255,.9);
+      line-height: 1.5; font-weight: 700; letter-spacing: -.2px;
+      margin-bottom: 36px;
+    }
+    .quote-attribution {
+      display: flex; align-items: center; justify-content: center; gap: 16px;
+    }
+    .quote-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue) 0%, #1e40af 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 800; color: #fff;
+    }
+    .quote-meta { text-align: left; }
+    .quote-name { font-size: 15px; font-weight: 700; color: #fff; }
+    .quote-title { font-size: 13px; color: rgba(255,255,255,.5); }
+    .testimonial-stars {
+      display: flex; gap: 4px; justify-content: center; margin-bottom: 32px;
+      color: #FCD34D; font-size: 20px;
+    }
+
+    /* ─── ABOUT ─────────────────────────────── */
+    .about { background: var(--white); }
+    .about-grid {
+      display: grid; gap: 64px; align-items: center;
+      grid-template-columns: 1fr 1fr;
+    }
+    @media(max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-text .section-title { font-size: clamp(26px, 3.5vw, 38px); }
+    .about-text p {
+      font-size: 16px; color: var(--gray-60); line-height: 1.75; margin-bottom: 16px;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-card {
+      background: var(--off-white); border-radius: var(--radius-lg); padding: 40px;
+    }
+    .about-card-name {
+      font-size: 22px; font-weight: 800; color: var(--navy);
+      letter-spacing: -.3px; margin-bottom: 4px;
+    }
+    .about-card-title {
+      font-size: 13px; color: var(--blue); font-weight: 600;
+      text-transform: uppercase; letter-spacing: .5px; margin-bottom: 20px;
+    }
+    .about-card p {
+      font-size: 14px; color: var(--gray-60); line-height: 1.7; margin-bottom: 12px;
+    }
+    .cred-list {
+      list-style: none; margin-top: 20px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .cred-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 13px; color: var(--charcoal);
+    }
+    .cred-list li::before {
+      content: '✓'; color: var(--blue); font-weight: 700; flex-shrink: 0;
+    }
+
+    /* ─── PRICING ───────────────────────────── */
+    .pricing { background: var(--off-white); }
+    .pricing-grid {
+      display: grid; gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      max-width: 780px; margin: 0 auto;
+    }
+    .pricing-card {
+      background: #fff; border-radius: var(--radius-lg);
+      padding: 36px; border: 1.5px solid var(--gray-20);
+      box-shadow: var(--shadow-sm); position: relative;
+    }
+    .pricing-card.featured {
+      border-color: var(--blue);
+      box-shadow: var(--shadow-lg), 0 0 0 3px rgba(37,99,235,.08);
+    }
+    .pricing-badge {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--blue); color: #fff;
+      font-size: 11px; font-weight: 700; letter-spacing: .5px;
+      text-transform: uppercase; padding: 5px 14px; border-radius: 100px;
+    }
+    .pricing-tier { font-size: 13px; font-weight: 700; color: var(--gray-60);
+      text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+    .pricing-price {
+      font-size: 40px; font-weight: 800; color: var(--navy); letter-spacing: -1px;
+      margin-bottom: 4px;
+    }
+    .pricing-price span { font-size: 16px; font-weight: 500; color: var(--gray-40); letter-spacing: 0; }
+    .pricing-coming {
+      display: inline-block; margin: 8px 0 20px;
+      background: var(--blue-lt); color: var(--blue);
+      font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 4px;
+    }
+    .pricing-desc { font-size: 14px; color: var(--gray-60); margin-bottom: 24px; line-height: 1.6; }
+    .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+    .pricing-features li {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 14px; color: var(--charcoal);
+    }
+    .pricing-features li::before {
+      content: '✓'; color: var(--blue); font-weight: 700; flex-shrink: 0;
+    }
+
+    /* ─── FINAL CTA ─────────────────────────── */
+    .cta-section {
+      background: linear-gradient(145deg, #0B1D3E 0%, #0F2044 50%, #152B5A 100%);
+      padding: 100px 24px;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute; top: -50%; right: -10%;
+      width: 600px; height: 600px;
+      background: radial-gradient(ellipse, rgba(37,99,235,.2) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cta-inner {
+      max-width: 640px; margin: 0 auto; text-align: center;
+      position: relative; z-index: 2;
+    }
+    .cta-inner h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(30px, 5vw, 50px); font-weight: 800;
+      color: #fff; line-height: 1.1; letter-spacing: -.3px;
+      margin-bottom: 16px;
+    }
+    .cta-inner p {
+      font-size: 17px; color: rgba(255,255,255,.65);
+      line-height: 1.6; margin-bottom: 40px;
+    }
+    .cta-form {
+      display: flex; gap: 10px; max-width: 460px; margin: 0 auto 16px;
+      flex-wrap: wrap; justify-content: center;
+    }
+    .cta-form input[type="email"] {
+      flex: 1; min-width: 220px;
+      padding: 15px 18px; border-radius: var(--radius);
+      border: 1.5px solid rgba(255,255,255,.2);
+      background: rgba(255,255,255,.08); color: #fff;
+      font-family: inherit; font-size: 15px;
+      transition: border-color .2s, background .2s; outline: none;
+    }
+    .cta-form input[type="email"]::placeholder { color: rgba(255,255,255,.4); }
+    .cta-form input[type="email"]:focus {
+      border-color: var(--blue); background: rgba(255,255,255,.12);
+    }
+    .cta-success {
+      display: none; padding: 16px 24px;
+      background: rgba(5,150,105,.15); border: 1px solid rgba(5,150,105,.4);
+      border-radius: var(--radius); color: #6EE7B7;
+      font-size: 15px; font-weight: 500; max-width: 460px; margin: 0 auto;
+    }
+    .cta-note { font-size: 13px; color: rgba(255,255,255,.35); }
+    .cta-note a { color: rgba(255,255,255,.5); text-decoration: none; }
+
+    /* ─── FOOTER ─────────────────────────────── */
+    footer {
+      background: #080E1F; padding: 40px 24px;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .footer-logo-mark {
+      width: 30px; height: 30px; background: var(--blue);
+      border-radius: 6px; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 12px; color: #fff;
+    }
+    .footer-logo-text {
+      font-size: 14px; font-weight: 600; color: rgba(255,255,255,.7);
+    }
+    .footer-meta {
+      font-size: 12px; color: rgba(255,255,255,.25);
+    }
+    .footer-tagline {
+      font-size: 12px; color: rgba(255,255,255,.3); font-style: italic;
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────── */
+    @media(max-width: 640px) {
+      nav .nav-links { display: none; }
+      .hero { padding: 120px 20px 80px; }
+      .step { padding: 0 16px 40px; }
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── DIVIDER ────────────────────────────── */
+    .divider {
+      height: 1px; background: var(--gray-20);
+      max-width: 1200px; margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-mark">GSD</div>
+      <div class="nav-logo-name">
+        GSD Learning Systems
+        <span class="nav-logo-sub">Allied Health Operations</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#product">Product</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <a href="#waitlist" class="btn btn-primary">Join Waitlist</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      Early Access — Founding Members Welcome
+    </div>
+    <h1>Stop managing compliance<br/>with <span>spreadsheets and hope.</span></h1>
+    <p class="hero-sub">
+      AI-powered operations tools purpose-built for allied health vocational programs.
+      Accreditation-ready by design. Built by someone who's run one.
+    </p>
+    <div class="hero-form" id="hero-form-wrapper">
+      <input type="email" id="hero-email" placeholder="Enter your work email" autocomplete="email" />
+      <button class="btn btn-primary btn-lg" onclick="submitWaitlist('hero')">Get Early Access</button>
+    </div>
+    <div class="hero-success" id="hero-success">
+      ✓ You're on the list. We'll reach out before launch.
+    </div>
+    <p class="hero-proof">No spam. No pitch calls. <strong>Just early access when we open.</strong></p>
+    <div class="hero-scroll">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      See what's inside
+    </div>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section class="pain" id="pain">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-label">The Real Problem</span>
+      <h2 class="section-title">Your accreditation burden was designed<br/>for a university department.</h2>
+      <p class="section-sub" style="margin:0 auto">You're running a 200-student allied health program with a two-person admin team. The accreditor doesn't care.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <span class="pain-card-quote">"</span>
+        <p>Our site visit is in six months. I know our evidence folder is a mess — there are PDFs in there from 2021 that may or may not be the right version. I'm terrified to look too closely.</p>
+        <div class="pain-role">DMS Program Director</div>
+      </div>
+      <div class="pain-card">
+        <span class="pain-card-quote">"</span>
+        <p>I have a spreadsheet tracking clinical rotations for 48 students across 12 sites. One formula breaks and I don't know it until a student doesn't have their hours logged for boards eligibility. Every term.</p>
+        <div class="pain-role">OTA Program Chair</div>
+      </div>
+      <div class="pain-card">
+        <span class="pain-card-quote">"</span>
+        <p>We changed our syllabus learning objectives in Q3 and I genuinely don't know if every version got updated or just the one I edited. If an auditor asks me to prove it, I'm in trouble.</p>
+        <div class="pain-role">MRI Program Director</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT SUITE -->
+<section class="products" id="product">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">The Product Suite</span>
+      <h2 class="section-title">Everything your program runs on.<br/>Actually organized.</h2>
+      <p class="section-sub">Five integrated tools that cover the full compliance and operations lifecycle — from syllabus version to site visit evidence export.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-icon">📋</div>
+        <div class="product-name">Compliance Command Center</div>
+        <p class="product-desc">Accreditation deadline tracking, policy expiration alerts, and evidence organization in one dashboard. Never walk into a site visit unprepared again.</p>
+        <span class="product-tag">Accreditation Ready</span>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">📄</div>
+        <div class="product-name">Syllabus Intelligence</div>
+        <p class="product-desc">Program syllabus library with version control, change detection, and comparative analysis across terms. Every revision tracked. Every change justified and exportable.</p>
+        <span class="product-tag">Version Control</span>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🏥</div>
+        <div class="product-name">Clinical Rotation Tracker</div>
+        <p class="product-desc">Student placement management, clinical site hours, evaluation collection, and affiliation agreement status — all in one place instead of four spreadsheets.</p>
+        <span class="product-tag">Clinical Operations</span>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">📊</div>
+        <div class="product-name">Student Progress Dashboard</div>
+        <p class="product-desc">Enrollment funnel, retention risk flagging, boards pass rates, and employment outcomes. The metrics accreditors actually care about — surfaced automatically.</p>
+        <span class="product-tag">Outcomes Tracking</span>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">📦</div>
+        <div class="product-name">Evidence Builder</div>
+        <p class="product-desc">Organize and export your program review evidence package in accreditor-required formats. ABHES, CAAHEP, JRCERT — structure built in from day one.</p>
+        <span class="product-tag">Site Visit Ready</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-label">How It Works</span>
+      <h2 class="section-title">Up and running in days,<br/>not semesters.</h2>
+      <p class="section-sub" style="margin:0 auto">No IT department needed. No six-month implementation project. You're operational by the time your next term starts.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Connect Your Program</h3>
+        <p>Tell us your accreditor, program type, and term structure. We build your compliance timeline automatically.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Import What You Have</h3>
+        <p>Upload existing syllabi, student rosters, and clinical site lists. We organize what you already built and fill in the gaps.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Run on Autopilot</h3>
+        <p>Deadlines surface. Alerts fire before things expire. Evidence organizes itself. You focus on students instead of paperwork.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="container">
+    <div class="testimonial-inner">
+      <div class="testimonial-stars">★★★★★</div>
+      <span class="quote-mark">"</span>
+      <p class="quote-text">
+        We spent the first week before every site visit in full panic mode — people staying late, digging through shared drives, hoping nothing was missing. With a system like this, that week doesn't exist anymore. The evidence is just there. That alone is worth more than the software costs.
+      </p>
+      <div class="quote-attribution">
+        <div class="quote-avatar">S</div>
+        <div class="quote-meta">
+          <div class="quote-name">Sandra M.</div>
+          <div class="quote-title">PTA Program Director, Southwestern Allied Health College</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="section-label">Who Built This</span>
+        <h2 class="section-title">Not a VC-backed startup guessing at your problems.</h2>
+        <p>GSD Learning Systems was built from inside a real allied health institution. The compliance workflows, the syllabus headaches, the clinical rotation spreadsheets — we didn't read about these in a case study. We ran them.</p>
+        <p>These tools started as internal systems. They worked well enough that we decided other programs shouldn't have to start from scratch building the same thing. So we productized them.</p>
+        <p>We know what an ABHES site visit actually looks like from the inside. We know which evidence requests catch programs off guard. We built for that reality, not for a sanitized demo environment.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-name">Randall Sansom</div>
+        <div class="about-card-title">Founder, GSD Learning Systems</div>
+        <p>Chief Business Strategy Officer at an allied health institution in Los Angeles. Former professional chef turned higher education operations leader.</p>
+        <p>Authority from building systems that actually work in regulated environments — not from consulting or theory.</p>
+        <ul class="cred-list">
+          <li>ABHES-accredited program operations</li>
+          <li>CAAHEP, JRCERT compliance frameworks</li>
+          <li>Title IV institutional oversight</li>
+          <li>DMS, MRI, OTA, PTA program management</li>
+          <li>AI-powered workflow automation at scale</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-label">Pricing</span>
+      <h2 class="section-title">Founding member pricing.<br/>Lock it in before launch.</h2>
+      <p class="section-sub" style="margin:0 auto">We're building this with a small group of founding programs. Founding members get permanent early-adopter pricing. Join the waitlist now.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-tier">Starter</div>
+        <div class="pricing-price">$<span>— /mo</span></div>
+        <div class="pricing-coming">Coming Soon</div>
+        <p class="pricing-desc">For programs with 1–3 accredited tracks. Core compliance tools, syllabus management, and clinical tracking.</p>
+        <ul class="pricing-features">
+          <li>Up to 3 accredited programs</li>
+          <li>Compliance Command Center</li>
+          <li>Syllabus Intelligence</li>
+          <li>Clinical Rotation Tracker</li>
+          <li>Email support</li>
+        </ul>
+        <a href="#waitlist" class="btn btn-outline-white" style="border-color:var(--gray-20);color:var(--navy);width:100%;display:flex;justify-content:center">Join Waitlist</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-tier">Pro</div>
+        <div class="pricing-price">$<span>— /mo</span></div>
+        <div class="pricing-coming">Coming Soon</div>
+        <p class="pricing-desc">Full platform for multi-program institutions. Includes Evidence Builder, Student Dashboard, and priority support.</p>
+        <ul class="pricing-features">
+          <li>Unlimited programs</li>
+          <li>All 5 tool modules</li>
+          <li>Evidence Builder + export</li>
+          <li>Student Outcomes Dashboard</li>
+          <li>Priority onboarding support</li>
+          <li>Founding member price lock</li>
+        </ul>
+        <a href="#waitlist" class="btn btn-primary" style="width:100%;display:flex;justify-content:center">Get Founding Access</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-section" id="waitlist">
+  <div class="cta-inner">
+    <h2>Be the first program to run without compliance anxiety.</h2>
+    <p>Join the waitlist. No pitch call. No demo before you're ready. Just first access when we open the doors.</p>
+    <div class="cta-form" id="cta-form-wrapper">
+      <input type="email" id="cta-email" placeholder="Your work email" autocomplete="email" />
+      <button class="btn btn-primary btn-xl" onclick="submitWaitlist('cta')">Join the Waitlist</button>
+    </div>
+    <div class="cta-success" id="cta-success">
+      ✓ You're on the list. We'll be in touch before launch.
+    </div>
+    <p class="cta-note">No spam. No sales pressure. Unsubscribe any time.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a href="#top" class="footer-logo">
+      <div class="footer-logo-mark">GSD</div>
+      <div class="footer-logo-text">GSD Learning Systems</div>
+    </a>
+    <div class="footer-tagline">Built by people who've done it.</div>
+    <div class="footer-meta">© 2026 GSD Learning Systems. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  function submitWaitlist(source) {
+    const emailId = source === 'hero' ? 'hero-email' : 'cta-email';
+    const formId = source === 'hero' ? 'hero-form-wrapper' : 'cta-form-wrapper';
+    const successId = source === 'hero' ? 'hero-success' : 'cta-success';
+
+    const emailEl = document.getElementById(emailId);
+    const email = emailEl ? emailEl.value.trim() : '';
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      emailEl.style.borderColor = '#EF4444';
+      emailEl.placeholder = 'Please enter a valid email';
+      setTimeout(() => { emailEl.style.borderColor = ''; emailEl.placeholder = source === 'hero' ? 'Enter your work email' : 'Your work email'; }, 2000);
+      return;
+    }
+
+    // Store locally (in a real app, POST to backend)
+    const waitlist = JSON.parse(localStorage.getItem('gsd_waitlist') || '[]');
+    if (!waitlist.includes(email)) {
+      waitlist.push(email);
+      localStorage.setItem('gsd_waitlist', JSON.stringify(waitlist));
+    }
+
+    document.getElementById(formId).style.display = 'none';
+    const successEl = document.getElementById(successId);
+    successEl.style.display = 'block';
+  }
+
+  // Allow Enter key to submit
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      const active = document.activeElement;
+      if (active && active.type === 'email') {
+        const id = active.id;
+        if (id === 'hero-email') submitWaitlist('hero');
+        if (id === 'cta-email') submitWaitlist('cta');
+      }
+    }
+  });
+</script>
+</body>
+</html>
